@@ -1,0 +1,154 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;title&gt;Personal Finance Tracker&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>section {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid #ddd;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-collapse: collapse;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table th, table td {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table th {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background-color: #f4f4f4;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-left: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Personal Finance Tracker&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="cash-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Cash&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="number" id="cashInput" placeholder="Enter cash amount"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="addCash()"&gt;Update Cash&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Cash total: &lt;span id="cashTotal"&gt;0&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="mutual-funds-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Mutual Funds&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="mfName" placeholder="Fund name"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="number" id="mfUnits" placeholder="Units" step="0.01"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="number" id="mfNav" placeholder="NAV per unit" step="0.01"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="addMutualFund()"&gt;Add Fund&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;table id="mfTable"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Units&lt;/th&gt;&lt;th&gt;NAV&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;tbody&gt;&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Total mutual funds: &lt;span id="mfTotal"&gt;0&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="fd-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Fixed Deposits&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="fdName" placeholder="Deposit name"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="number" id="fdAmount" placeholder="Amount"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="number" id="fdRate" placeholder="Interest rate (%)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="date" id="fdMaturity"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="addFD()"&gt;Add Deposit&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;table id="fdTable"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Amount&lt;/th&gt;&lt;th&gt;Rate (%)&lt;/th&gt;&lt;th&gt;Maturity&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;tbody&gt;&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Total fixed deposits: &lt;span id="fdTotal"&gt;0&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2&gt;Net Worth: &lt;span id="netWorth"&gt;0&lt;/span&gt;&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let cashAmount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let mutualFunds = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let fixedDeposits = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function updateNetWorth() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mfTotal = mutualFunds.reduce((sum, mf) =&gt; sum + mf.units * mf.nav, 0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('mfTotal').textContent = mfTotal.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const fdTotal = fixedDeposits.reduce((sum, fd) =&gt; sum + fd.amount, 0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('fdTotal').textContent = fdTotal.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('cashTotal').textContent = cashAmount.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const net = cashAmount + mfTotal + fdTotal;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('netWorth').textContent = net.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function addCash() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const value = parseFloat(document.getElementById('cashInput').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cashAmount = isNaN(value) ? 0 : value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateNetWorth();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function addMutualFund() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const name<span class="Apple-converted-space">  </span>= document.getElementById('mfName').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const units = parseFloat(document.getElementById('mfUnits').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const nav <span class="Apple-converted-space">  </span>= parseFloat(document.getElementById('mfNav').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!name || isNaN(units) || isNaN(nav)) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mutualFunds.push({ name, units, nav });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tbody = document.getElementById('mfTable').querySelector('tbody');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const row = tbody.insertRow();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.insertCell().textContent = name;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.insertCell().textContent = units.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.insertCell().textContent = nav.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.insertCell().textContent = (units * nav).toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('mfName').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('mfUnits').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('mfNav').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateNetWorth();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function addFD() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const name <span class="Apple-converted-space">    </span>= document.getElementById('fdName').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const amount <span class="Apple-converted-space">  </span>= parseFloat(document.getElementById('fdAmount').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rate <span class="Apple-converted-space">    </span>= parseFloat(document.getElementById('fdRate').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const maturity = document.getElementById('fdMaturity').value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!name || isNaN(amount)) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>fixedDeposits.push({ name, amount, rate, maturity });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tbody = document.getElementById('fdTable').querySelector('tbody');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const row <span class="Apple-converted-space">  </span>= tbody.insertRow();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.insertCell().textContent = name;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.insertCell().textContent = amount.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.insertCell().textContent = isNaN(rate) ? '' : rate.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.insertCell().textContent = maturity;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('fdName').value<span class="Apple-converted-space">  </span>= '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('fdAmount').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('fdRate').value <span class="Apple-converted-space">  </span>= '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('fdMaturity').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateNetWorth();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
